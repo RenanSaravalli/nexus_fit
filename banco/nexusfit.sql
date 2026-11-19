@@ -76,3 +76,7 @@ CREATE TABLE historico_treinos (
     FOREIGN KEY (treino_id)
         REFERENCES treinos(id)
 );
+
+ALTER TABLE usuarios
+MODIFY tipo ENUM('pendente', 'professor', 'aluno')
+NOT NULL DEFAULT 'pendente';

@@ -100,8 +100,9 @@ class UsuarioController
 
 
         if (
-            $tipo != 'professor' &&
-            $tipo != 'aluno'
+                $tipo != 'pendente' &&
+    $tipo != 'professor' &&
+    $tipo != 'aluno'
         ) {
 
             $erro = "Tipo de usuário inválido.";

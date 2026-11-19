@@ -108,6 +108,15 @@
                 Professor
             </option>
 
+            <option
+    value="pendente"
+    <?= $usuario['tipo'] == 'pendente'
+        ? 'selected'
+        : ''; ?>
+>
+    Pendente
+</option>
+
 
             <option
                 value="aluno"

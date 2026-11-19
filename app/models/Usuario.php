@@ -42,6 +42,23 @@ class Usuario
         return $stmt->fetch();
     }
 
+    public function buscarPorCpf($cpf)
+{
+    $sql = "
+        SELECT *
+        FROM usuarios
+        WHERE cpf = :cpf
+    ";
+
+    $stmt = $this->pdo->prepare($sql);
+
+    $stmt->bindValue(':cpf', $cpf);
+
+    $stmt->execute();
+
+    return $stmt->fetch();
+}
+
 
     public function cadastrar(
         $nome,
