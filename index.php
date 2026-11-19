@@ -2,6 +2,10 @@
 
 session_start();
 
+if (!isset($_SESSION['token'])) {
+    $_SESSION['token'] = bin2hex(random_bytes(32));
+}
+
 require_once __DIR__
     . '/config/conexao.php';
 
@@ -26,7 +30,30 @@ $acao =
     $_GET['acao'] ?? 'login';
 
 
+// Todas as telas do professor passam pela mesma verificação de acesso.
+$acoesProfessor = ['exerciciosProfessor', 'listarTreinos', 'formTreino', 'vincularAluno'];
+if (in_array($acao, $acoesProfessor, true)) {
+    require_once __DIR__ . '/app/controllers/ProfessorController.php';
+    $professorController = new ProfessorController($pdo);
+}
+
 switch ($acao) {
+    case 'exerciciosProfessor':
+        $professorController->exercicios();
+        break;
+
+    case 'listarTreinos':
+        $professorController->listar();
+        break;
+
+    case 'formTreino':
+        $professorController->formulario();
+        break;
+
+    case 'vincularAluno':
+        $professorController->vincular();
+        break;
+
 
     case 'login':
 
@@ -68,23 +95,7 @@ switch ($acao) {
         }
 
 
-        echo "<h1>Bem-vindo ao NexusFit</h1>";
-
-        echo "<p>Usuário: "
-            . htmlspecialchars(
-                $_SESSION['usuario']['nome']
-            )
-            . "</p>";
-
-        echo "<p>Tipo: "
-            . htmlspecialchars(
-                $_SESSION['usuario']['tipo']
-            )
-            . "</p>";
-
-        echo '<a href="index.php?acao=logout">
-                Sair
-              </a>';
+        require __DIR__ . '/app/views/home.php';
 
         break;
 

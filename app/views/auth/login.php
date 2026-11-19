@@ -8,20 +8,15 @@
 
     <title>NexusFit - Login</title>
 
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="public/css/estilo.css">
 </head>
 
 
 <body>
 
 
-<div
-    style="
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    "
->
+<div>
 
     <div>
 

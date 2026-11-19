@@ -80,3 +80,14 @@ CREATE TABLE historico_treinos (
 ALTER TABLE usuarios
 MODIFY tipo ENUM('pendente', 'professor', 'aluno')
 NOT NULL DEFAULT 'pendente';
+
+CREATE TABLE IF NOT EXISTS catalogo_exercicios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    professor_id INT NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    grupo_muscular VARCHAR(100),
+    series INT NOT NULL,
+    repeticoes INT NOT NULL,
+    observacao VARCHAR(255),
+    FOREIGN KEY (professor_id) REFERENCES usuarios(id)
+);

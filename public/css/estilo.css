@@ -1,0 +1,74 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f3f5f7;
+    color: #243244;
+    font: 16px/1.5 Arial, sans-serif;
+}
+main { width: 100%; max-width: 760px; }
+h1, h2 { text-align: center; line-height: 1.25; }
+p { max-width: 760px; }
+form {
+    width: 100%;
+    max-width: 560px;
+    margin: 24px auto;
+    padding: 26px;
+    background: white;
+    border: 1px solid #d9e0e7;
+    border-radius: 10px;
+}
+label { display: block; font-weight: bold; margin-top: 12px; }
+input:not([type="hidden"]):not([type="checkbox"]), select, textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 14px;
+    border: 1px solid #8796a5;
+    border-radius: 5px;
+    font: inherit;
+}
+textarea { min-height: 80px; resize: vertical; }
+button, .botao {
+    display: inline-block;
+    border: 0;
+    border-radius: 5px;
+    background: #176449;
+    color: white;
+    padding: 11px 18px;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 10px 8px 0 0;
+}
+button:disabled { opacity: .5; cursor: default; }
+a { color: #155b8c; }
+a:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible, textarea:focus-visible { outline: 3px solid #c27b13; outline-offset: 3px; }
+nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-bottom: 28px; }
+.cartao, .lista li { background: white; padding: 18px; border: 1px solid #d9e0e7; border-radius: 8px; margin: 14px 0; }
+.cartao a { display: inline-block; margin: 6px 14px 6px 0; }
+.cartao h2 { text-align: left; margin-top: 0; }
+.lista { padding: 0; list-style: none; }
+fieldset { min-width: 0; border: 1px solid #cad3dd; border-radius: 6px; margin: 20px 0; }
+legend { font-size: 14px; padding: 0 6px; }
+.colunas { display: flex; gap: 16px; }
+.colunas label { flex: 1; min-width: 0; }
+.selecao { display: flex; align-items: center; gap: 10px; }
+.selecao input { width: 20px; height: 20px; }
+.erro, .sucesso { padding: 14px; border-radius: 6px; }
+.erro { background: #ffe8e8; color: #8b2020; }
+.sucesso { background: #dcf5e8; color: #185b3c; }
+form br { display: none; }
+table { border-collapse: collapse; max-width: 100%; }
+th, td { padding: 8px; }
+td form { padding: 0; margin: 0; border: 0; background: transparent; }
+@media (max-width: 600px) {
+    body { padding: 20px 12px; }
+    form { padding: 18px; }
+    table { display: block; overflow-x: auto; }
+}
