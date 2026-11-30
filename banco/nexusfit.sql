@@ -1,11 +1,16 @@
+-- NexusFit: único arquivo de instalação do banco.
+-- No phpMyAdmin, abra Importar e selecione este arquivo completo.
+-- Cria o banco nexusfit e as sete tabelas. Cadastre as contas pelo aplicativo.
+-- Não apaga registros. Tabelas existentes são mantidas, não atualizadas.
+-- Para instalar em outro computador, use um banco novo ou já compatível.
+
 CREATE DATABASE IF NOT EXISTS nexusfit
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
 USE nexusfit;
 
-
-CREATE TABLE usuarios (
+CREATE TABLE IF NOT EXISTS usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
@@ -14,10 +19,9 @@ CREATE TABLE usuarios (
     telefone VARCHAR(15),
     tipo ENUM('professor', 'aluno') NOT NULL,
     data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-
-CREATE TABLE treinos (
+CREATE TABLE IF NOT EXISTS treinos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     objetivo VARCHAR(150) NOT NULL,
@@ -26,13 +30,13 @@ CREATE TABLE treinos (
     dificuldade ENUM('iniciante', 'intermediario', 'avancado') NOT NULL,
     data_criacao DATE NOT NULL,
     professor_id INT NOT NULL,
+    excluido TINYINT NOT NULL DEFAULT 0,
 
     FOREIGN KEY (professor_id)
         REFERENCES usuarios(id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-
-CREATE TABLE exercicios (
+CREATE TABLE IF NOT EXISTS exercicios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     treino_id INT NOT NULL,
     nome VARCHAR(100) NOT NULL,
@@ -43,10 +47,9 @@ CREATE TABLE exercicios (
     FOREIGN KEY (treino_id)
         REFERENCES treinos(id)
         ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-
-CREATE TABLE aluno_treino (
+CREATE TABLE IF NOT EXISTS aluno_treino (
     id INT AUTO_INCREMENT PRIMARY KEY,
     aluno_id INT NOT NULL,
     treino_id INT NOT NULL,
@@ -58,13 +61,13 @@ CREATE TABLE aluno_treino (
     FOREIGN KEY (treino_id)
         REFERENCES treinos(id)
         ON DELETE CASCADE
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-
-CREATE TABLE historico_treinos (
+CREATE TABLE IF NOT EXISTS historico_treinos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     aluno_id INT NOT NULL,
     treino_id INT NOT NULL,
+    nome_treino VARCHAR(100),
     data_inicio DATETIME NOT NULL,
     data_fim DATETIME,
     status ENUM('iniciado', 'concluido', 'encerrado')
@@ -75,11 +78,7 @@ CREATE TABLE historico_treinos (
 
     FOREIGN KEY (treino_id)
         REFERENCES treinos(id)
-);
-
-ALTER TABLE usuarios
-MODIFY tipo ENUM('pendente', 'professor', 'aluno')
-NOT NULL DEFAULT 'pendente';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS catalogo_exercicios (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -90,4 +89,15 @@ CREATE TABLE IF NOT EXISTS catalogo_exercicios (
     repeticoes INT NOT NULL,
     observacao VARCHAR(255),
     FOREIGN KEY (professor_id) REFERENCES usuarios(id)
-);
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS historico_exercicios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    historico_id INT NOT NULL,
+    nome VARCHAR(100) NOT NULL,
+    series INT NOT NULL,
+    repeticoes INT NOT NULL,
+    observacao VARCHAR(255),
+    concluido TINYINT NOT NULL DEFAULT 0,
+    FOREIGN KEY (historico_id) REFERENCES historico_treinos(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

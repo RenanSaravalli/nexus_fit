@@ -11,17 +11,7 @@ class ProfessorController
 
     public function __construct($pdo)
     {
-        if (!isset($_SESSION['usuario'])) {
-            header('Location: index.php?acao=login');
-            exit;
-        }
-        // Consulta o tipo atual no banco, inclusive quando a sessão já estava aberta.
-        $consulta = $pdo->prepare('SELECT tipo FROM usuarios WHERE id = ?');
-        $consulta->execute([$_SESSION['usuario']['id']]);
-        if ($consulta->fetchColumn() !== 'professor') {
-            http_response_code(403);
-            exit('Acesso permitido somente para professores.');
-        }
+        exigirPerfil('professor');
         $this->professorId = $_SESSION['usuario']['id'];
         $this->exercicioModel = new Exercicio($pdo);
         $this->treinoModel = new Treino($pdo);
@@ -51,11 +41,13 @@ class ProfessorController
 
     public function exercicios()
     {
+        $id = filter_var($_GET['id'] ?? 0, FILTER_VALIDATE_INT);
+        $this->buscarTreino($id ?: 0);
         $dados = ['nome' => '', 'grupo_muscular' => '', 'series' => 3, 'repeticoes' => 12, 'observacao' => ''];
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->conferirFormulario();
             foreach ($dados as $campo => $valor) {
-                $dados[$campo] = trim((string) ($_POST[$campo] ?? ''));
+                $dados[$campo] = campo($campo);
             }
             if ($dados['nome'] === '' || mb_strlen($dados['nome']) > 100
                 || mb_strlen($dados['grupo_muscular']) > 100 || mb_strlen($dados['observacao']) > 255) {
@@ -65,7 +57,7 @@ class ProfessorController
             } else {
                 $this->exercicioModel->cadastrar($this->professorId, $dados);
                 $_SESSION['mensagem'] = 'Exercício cadastrado no catálogo.';
-                header('Location: index.php?acao=exerciciosProfessor');
+                header('Location: index.php?acao=gerenciarExercicios&id=' . $id);
                 exit;
             }
         }
@@ -101,8 +93,17 @@ class ProfessorController
         foreach ($atuais as $exercicio) {
             $opcoes['atual_' . $exercicio['id']] = $exercicio;
         }
+        // O treino guarda uma cópia do exercício. Não repetir o mesmo nome no catálogo.
+        $nomesDisponiveis = [];
+        foreach ($atuais as $exercicio) {
+            $nomesDisponiveis[] = mb_strtolower(trim($exercicio['nome']));
+        }
         foreach ($catalogo as $exercicio) {
-            $opcoes['catalogo_' . $exercicio['id']] = $exercicio;
+            $nome = mb_strtolower(trim($exercicio['nome']));
+            if (!in_array($nome, $nomesDisponiveis, true)) {
+                $opcoes['catalogo_' . $exercicio['id']] = $exercicio;
+                $nomesDisponiveis[] = $nome;
+            }
         }
         $selecionados = [];
         foreach ($atuais as $exercicio) {
@@ -111,9 +112,10 @@ class ProfessorController
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $this->conferirFormulario();
             foreach (['nome', 'objetivo', 'grupo_muscular', 'enfase', 'dificuldade'] as $campo) {
-                $treino[$campo] = trim((string) ($_POST[$campo] ?? ''));
+                $treino[$campo] = $_GET['acao'] === 'gerenciarExercicios' ? $treino[$campo] : campo($campo);
             }
             $selecionados = is_array($_POST['selecionados'] ?? null) ? $_POST['selecionados'] : [];
+            $selecionados = array_unique($selecionados, SORT_REGULAR);
             $exercicios = [];
             foreach ($selecionados as $chave) {
                 if (!is_string($chave) || !isset($opcoes[$chave])) {
@@ -133,17 +135,18 @@ class ProfessorController
                 $erro = 'Preencha nome e objetivo e respeite o tamanho dos campos.';
             } elseif (!in_array($treino['dificuldade'], ['iniciante', 'intermediario', 'avancado'], true)) {
                 $erro = 'Selecione uma dificuldade válida.';
-            } elseif (!$selecionados) {
+            } elseif (!$selecionados && $_GET['acao'] === 'gerenciarExercicios') {
                 $erro = 'Selecione pelo menos um exercício para o treino.';
             }
             if (!isset($erro)) {
+                if ($_GET['acao'] === 'formTreino') $exercicios = $atuais;
                 $id = $this->treinoModel->salvar($id, $this->professorId, $treino, $exercicios);
-                $_SESSION['mensagem'] = 'Treino salvo! Agora você pode vincular os alunos.';
-                header('Location: index.php?acao=vincularAluno&id=' . $id);
+                $_SESSION['mensagem'] = 'Treino salvo. Continue para a próxima etapa.';
+                header('Location: index.php?acao=' . ($_GET['acao'] === 'formTreino' ? 'gerenciarExercicios' : 'vincularAluno') . '&id=' . $id);
                 exit;
             }
         }
-        require __DIR__ . '/../views/professor/formulario.php';
+        require __DIR__ . '/../views/professor/' . ($_GET['acao'] === 'gerenciarExercicios' ? 'gerenciar.php' : 'formulario.php');
     }
 
     public function vincular()
@@ -166,5 +169,13 @@ class ProfessorController
         $idsVinculados = array_column($vinculados, 'id');
         $exercicios = $this->treinoModel->listarExercicios($id);
         require __DIR__ . '/../views/professor/vincular.php';
+    }
+    public function excluir()
+    {
+        conferirPost();
+        $id = filter_var($_POST['id'] ?? 0, FILTER_VALIDATE_INT);
+        $this->buscarTreino($id ?: 0);
+        $this->treinoModel->excluir($id, $this->professorId);
+        redirecionar('listarTreinos');
     }
 }

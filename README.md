@@ -1,253 +1,87 @@
 # NexusFit
 
-Projeto da disciplina de **Web II**, desenvolvido em dupla para praticar PHP puro, MySQL, formulários, sessões, orientação a objetos básica e MVC simples.
+Trabalho de Web II: gestão de treinos em PHP puro, MySQL e MVC simples, sem frameworks ou instalação de pacotes. Os nomes e as validações priorizam português e código didático.
 
-A proposta é criar um aplicativo de treinos com dois perfis principais: o **professor** cadastra e organiza os treinos; o **aluno** consulta e realiza os treinos recebidos.
+## Executar
 
-## O que está funcionando hoje
-
-- Cadastro público de usuários, inicialmente com o tipo `pendente`.
-- Login com CPF e senha, bloqueando cadastros pendentes.
-- Página inicial após o login, mostrando o nome e o tipo do usuário.
-- Sessão de usuário e saída do sistema (logout).
-- Cadastro, listagem, edição e exclusão de usuários (CRUD).
-- Alteração do tipo de usuário pelo formulário de edição.
-- Senhas armazenadas como hash com `password_hash()` e verificadas com `password_verify()`.
-- Acesso ao banco com PDO e consultas preparadas (prepared statements).
-
-**Ainda em desenvolvimento:** o perfil administrador e as permissões de acesso. Atualmente, o gerenciamento de usuários pode ser acessado diretamente pela URL, mesmo sem login. Apenas a ação `home` verifica a existência de uma sessão. Esta versão é destinada aos testes locais da disciplina.
-
-O script SQL já cria as tabelas de treinos, exercícios, vínculos com alunos e histórico, mas as funcionalidades e telas desses módulos ainda não foram implementadas. Professor e aluno acessam a mesma página inicial simples.
-
-## Como executar no computador da faculdade
-
-### 1. Preparar o ambiente
-
-É necessário ter:
-
-- PHP com as extensões `PDO` e `pdo_mysql` habilitadas.
-- MySQL em execução e uma conta com permissão para criar o banco e as tabelas.
-- Um navegador.
-- Git, caso prefira clonar o repositório em vez de baixar o ZIP.
-
-O projeto não utiliza frameworks e não precisa de Composer, Node.js ou instalação de pacotes.
-
-No terminal, é possível conferir o PHP e suas extensões com:
-
-```bash
-php -v
-php -m
-```
-
-Na lista de extensões, procure `PDO` e `pdo_mysql`.
-
-### 2. Baixar o projeto
-
-```bash
-git clone https://github.com/RenanSaravalli/nexus_fit.git
-cd nexus_fit
-```
-
-Também é possível usar **Code → Download ZIP** no GitHub, extrair os arquivos e abrir um terminal dentro da pasta que contém o `index.php`.
-
-### 3. Criar o banco de dados
-
-Importe o arquivo [banco/nexusfit.sql](banco/nexusfit.sql) completo. Ele cria o banco `nexusfit`, seleciona esse banco e cria as tabelas. O último comando adiciona o tipo `pendente`, necessário para o cadastro público.
-
-**Pelo phpMyAdmin:**
-
-1. Inicie o serviço de banco de dados e o Apache, caso utilize o phpMyAdmin pelo XAMPP.
-2. Abra o phpMyAdmin, normalmente em `http://localhost/phpmyadmin`.
-3. Na página inicial, abra a aba **Importar**.
-4. Selecione `banco/nexusfit.sql` e execute a importação.
-5. Confirme que o banco `nexusfit` aparece com as cinco tabelas.
-
-**Ou pelo terminal do MySQL:**
-
-Na pasta do projeto, execute o comando abaixo, substituindo `seu_usuario` pelo usuário do banco:
-
-```bash
-mysql -u seu_usuario -p
-```
-
-Digite a senha quando solicitada e, dentro do MySQL, execute:
-
-```sql
-SOURCE banco/nexusfit.sql;
-SHOW TABLES;
-EXIT;
-```
-
-O script é para a instalação inicial: os comandos `CREATE TABLE` não ignoram tabelas existentes. Se o banco já estiver configurado, não importe novamente sobre ele. O arquivo também não cria contas de acesso ao MySQL nem usuários de demonstração do aplicativo.
-
-### 4. Configurar a conexão
-
-Abra [config/conexao.php](config/conexao.php) e ajuste as variáveis dentro de `conectarBanco()` conforme o computador da faculdade:
-
-```php
-$host = "localhost";
-$banco = "nexusfit";
-$usuario = "seu_usuario_do_mysql";
-$senha = "sua_senha_do_mysql";
-```
-
-Esses valores são as credenciais **do MySQL**, não o CPF e a senha usados na tela de login do NexusFit. Os valores que já estão no arquivo pertencem ao ambiente de desenvolvimento e podem não funcionar em outro computador.
-
-Em uma instalação local de XAMPP sem alteração das credenciais, o usuário pode ser `root` e a senha vazia (`""`). Confirme a configuração da máquina antes de usar esses valores.
-
-Se o MySQL usar uma porta diferente da padrão, informe-a na string de conexão do PDO, por exemplo: `mysql:host=$host;port=3307;dbname=$banco;charset=utf8mb4`.
-
-### 5. Iniciar o projeto
-
-No terminal, dentro da pasta que contém `index.php`, execute:
+1. Baixe este repositório e abra a pasta que contém `index.php`.
+2. Tenha PHP 8 ou superior com `pdo_mysql` e `mbstring`, além do MySQL em execução.
+3. No phpMyAdmin, abra **Importar**, selecione **`banco/nexusfit.sql`** e clique em **Executar/Importar**. Esse é o único arquivo SQL necessário: cria o banco `nexusfit` e as sete tabelas completas.
+4. Ajuste host, banco, usuário e senha em `config/conexao.php` com as credenciais do MySQL da máquina.
+5. Na pasta do projeto, execute:
 
 ```bash
 php -S localhost:8000
 ```
 
-Mantenha esse terminal aberto durante o teste. O MySQL também precisa continuar em execução.
+Abra `http://localhost:8000/teste_conexao.php` para conferir a conexão e depois `http://localhost:8000/index.php`. Mantenha o terminal aberto; `Ctrl+C` encerra o servidor. Se a porta estiver ocupada, use `8001` e altere a URL. No XAMPP, também é possível colocar a pasta em `htdocs`, iniciar Apache e banco e acessar `http://localhost/nexus_fit/`.
 
-Primeiro, abra [o teste de conexão](http://localhost:8000/teste_conexao.php). O resultado esperado é:
+### Sobre o arquivo SQL
 
-```text
-Conexão realizada com sucesso!
-```
+Use `banco/nexusfit.sql` para instalar em um banco novo. Não é necessário executar arquivos de atualização separados nem criar tabelas manualmente. O usuário do MySQL precisa ter permissão para criar o banco e as tabelas.
 
-Depois, abra [o NexusFit](http://localhost:8000/index.php). A primeira tela é o login. Para encerrar o servidor PHP, pressione `Ctrl+C` no terminal.
+O script não contém comandos de exclusão nem contas de teste. Se for importado novamente em um banco compatível, mantém as tabelas e os dados existentes. Ele **não modifica a estrutura de tabelas antigas**: `CREATE TABLE IF NOT EXISTS` apenas cria as que não existem. Uma base de uma versão antiga com colunas ausentes precisa ser migrada antes de ser usada; não apague dados para reinstalar sem fazer backup.
 
-**Alternativa com Apache/XAMPP:** coloque a pasta `nexus_fit` dentro de `htdocs`, inicie Apache e o banco e acesse `http://localhost/nexus_fit/index.php`. Nesse caso, não é necessário executar `php -S`; substitua a base `http://localhost:8000/` dos exemplos por `http://localhost/nexus_fit/`.
+Após importar, cadastre uma conta de professor e outra de aluno pela tela de cadastro do aplicativo.
 
-## Roteiro para testar e apresentar à professora
+## Cadastro e autorização
 
-Não existe uma conta pronta no banco. Crie os usuários pelos formulários para que a senha seja salva corretamente como hash.
+O próprio usuário escolhe **Aluno** ou **Professor** no cadastro. O login usa CPF e senha. Não há administrador nem aprovação de novos cadastros. Contas antigas com tipo `pendente` precisam ter o tipo ajustado para `aluno` ou `professor` no phpMyAdmin; os dados antigos não são convertidos automaticamente.
 
-### Cadastro público, aprovação e login
+Seguindo o exemplo de autorização da aula, `autorizacao.php` contém `exigirLogin()`, `exigirPerfil()` e `verificarInatividade()`. O servidor confere a permissão antes de chamar as operações do Model. A sessão guarda identificação e perfil, nunca a senha, e expira após 15 minutos sem requisições. Um novo login não apaga o progresso do treino. O menu mostra apenas as opções do perfil, mas o bloqueio também funciona por URL direta.
 
-1. Abra `http://localhost:8000/index.php` e clique em **Cadastre-se**.
-2. Preencha o formulário com dados fictícios de teste, por exemplo:
+Senhas usam `password_hash()` e `password_verify()`. Formulários de alteração usam POST e um token de sessão. CPF é validado por 11 números, não pelos dígitos verificadores. O cadastro valida e-mail, perfil, senha mínima de seis caracteres e confirmação. E-mail e CPF não podem repetir.
 
-   | Campo | Exemplo |
-   | --- | --- |
-   | Nome | Aluno Teste |
-   | E-mail | aluno.teste@example.com |
-   | CPF | 11122233344 |
-   | Telefone | 11999999999 |
-   | Senha | teste123 |
+## Professor
 
-3. Após cadastrar, tente entrar com esse CPF e senha. A mensagem esperada é **“Seu cadastro ainda está aguardando aprovação.”**
-4. Abra diretamente `http://localhost:8000/index.php?acao=listarUsuarios`.
-5. Clique em **Editar** no usuário criado, mude o tipo de **Pendente** para **Aluno** e salve. Deixe **Nova senha** vazia para manter a senha atual.
-6. Volte à tela de login e entre novamente. A página inicial deve mostrar o nome e o tipo do usuário.
-7. Clique em **Sair**. Ao tentar acessar `index.php?acao=home` sem login, o sistema deve voltar à tela de login.
+1. Perfil: nome, quantidade de treinos e quantidade de alunos distintos vinculados aos seus treinos.
+2. **Controlar treinos:** criar, editar, excluir e acessar o vínculo de alunos.
+3. **Cadastrar/editar treino:** nome, objetivo, grupo muscular, ênfase e dificuldade. Data de criação automática.
+4. **Gerenciar exercícios:** selecionar exercícios do catálogo, ajustar séries/repetições ou cadastrar um novo exercício e voltar à seleção. Desmarcar um exercício remove-o do treino ao salvar.
+5. **Vincular aluno:** selecionar um aluno para o treino atual. O mesmo aluno não é vinculado duas vezes.
 
-Essa aprovação pela URL direta é o procedimento de teste da versão atual. Futuramente, o gerenciamento deverá ficar restrito ao administrador.
+Cada professor gerencia somente seus próprios treinos e seu catálogo. Excluir retira o treino das listas, preservando o histórico e eventuais execuções já iniciadas. Internamente isso é feito com a coluna `excluido`.
 
-### Gerenciamento de usuários
+## Aluno
 
-1. Na listagem de usuários, clique em **Cadastrar novo usuário**.
-2. Cadastre um segundo usuário, com outro CPF e outro e-mail, selecionando **Professor**.
-3. Teste o login desse professor: o cadastro pelo gerenciamento já recebe o tipo selecionado e não passa pela etapa de pendência.
-4. Na listagem, edite nome ou telefone e confirme que a alteração foi salva.
-5. Se quiser testar troca de senha, preencha **Nova senha**, salve e faça um novo login com ela.
-6. Crie um usuário descartável e use **Excluir** para demonstrar a remoção. O botão envia a exclusão imediatamente, sem uma tela de confirmação.
+1. Perfil → **Meus treinos**: mostra somente os treinos vinculados pelo professor.
+2. **Visualizar:** dados e exercícios do treino; botões Iniciar e Voltar.
+3. **Em andamento:** cronômetro e caixas para marcar exercícios. Cada marcação salva no banco. Atualizar a página mantém o tempo e as marcações.
+4. **Concluir:** exige todos os exercícios marcados. **Encerrar:** finaliza mesmo sem completar todos.
+5. **Histórico:** nome, data, situação e duração; permite continuar uma execução em andamento.
 
-Também vale demonstrar a mensagem de senha incorreta e a tentativa de cadastrar CPF ou e-mail repetido. Atualmente, o CPF é verificado pela quantidade de 11 números; não há validação dos dígitos verificadores. A senha de cadastro deve ter pelo menos 6 caracteres, e o telefone é opcional.
+Só pode existir uma execução ativa por aluno. Clicar em Iniciar novamente leva à execução já aberta. O cronômetro usa a data inicial salva no banco. A execução copia os exercícios, portanto edições posteriores do professor não alteram um treino que o aluno já iniciou.
 
-## Como o código está organizado
+## Organização
 
-```text
-nexus_fit/
-├── app/
-│   ├── controllers/
-│   │   ├── AuthController.php       # Cadastro público, login e logout
-│   │   └── UsuarioController.php    # Operações do gerenciamento de usuários
-│   ├── models/
-│   │   └── Usuario.php              # Consultas e alterações na tabela usuarios
-│   └── views/
-│       ├── auth/
-│       │   ├── cadastro.php         # Formulário público de cadastro
-│       │   └── login.php            # Formulário de login
-│       └── usuarios/
-│           ├── cadastrar.php       # Cadastro pelo gerenciamento
-│           ├── editar.php          # Edição e alteração do tipo
-│           └── listar.php          # Tabela de usuários e ações
-├── banco/
-│   └── nexusfit.sql                 # Criação do banco e das tabelas
-├── config/
-│   └── conexao.php                  # Conexão PDO com MySQL
-├── index.php                       # Início da sessão e escolha das ações
-├── teste_conexao.php                # Verificação isolada da conexão
-└── README.md
-```
+- `index.php`: inicia sessão, verifica inatividade e escolhe a ação com `switch`.
+- `app/controllers/`: autenticação, autorização e fluxos de professor e aluno.
+- `app/models/`: consultas PDO e operações no banco (Usuario, Treino, Exercicio e Historico).
+- `app/views/`: formulários e páginas de cada perfil, com cabeçalho/rodapé reutilizados.
+- `public/css/estilo.css`: layout simples em coluna, adaptado ao celular.
+- `public/js/cronometro.js`: atualização visual do tempo.
+- `banco/nexusfit.sql`: arquivo único com toda a estrutura do banco.
 
-O projeto usa **MVC simples**:
+Tabelas: `usuarios`, `treinos`, `catalogo_exercicios`, `exercicios` (itens do treino), `aluno_treino`, `historico_treinos` e `historico_exercicios` (itens de cada execução).
 
-- **Model:** conversa com o banco de dados. Exemplo: `Usuario.php` busca, cadastra, atualiza e exclui usuários.
-- **View:** apresenta o HTML, os formulários e os dados na tela.
-- **Controller:** recebe os dados da requisição, faz as validações, chama o Model e escolhe a View ou o redirecionamento.
+## Roteiro de apresentação
 
-O `index.php` lê `$_GET['acao']` e utiliza um `switch` para chamar o método correspondente. Por exemplo, o formulário de login envia CPF e senha por POST para `index.php?acao=autenticar`. O `AuthController` busca o usuário pelo CPF, verifica a senha e o tipo e, quando autorizado, salva `id`, `nome`, `cpf` e `tipo` em `$_SESSION['usuario']` antes de redirecionar para `home`.
+1. Cadastre duas contas fictícias, uma de cada perfil, com CPFs/e-mails diferentes.
+2. Entre como professor e crie um treino.
+3. Cadastre dois exercícios, selecione-os e salve.
+4. Vincule a conta do aluno e confira os números no perfil do professor.
+5. Saia pelo menu e entre como aluno.
+6. Visualize o treino, inicie, marque exercícios e atualize a página para mostrar a persistência.
+7. Conclua e confira o histórico. Repita para demonstrar Encerrar.
+8. Como professor, edite ou exclua o treino; o histórico anterior do aluno permanece.
 
-### Principais ações
+## Problemas comuns
 
-Todas as ações abaixo são acessadas por `index.php?acao=NOME_DA_ACAO`.
+- `could not find driver`: habilite `pdo_mysql` no PHP.
+- `Access denied`: confira as credenciais do MySQL.
+- Banco ou tabela inexistente: confira se importou `banco/nexusfit.sql` completo e se a conexão aponta para `nexusfit`.
+- Coluna inexistente em banco antigo: a importação não altera tabelas já existentes; confira a seção sobre o arquivo SQL.
+- Acesso negado: entre com o perfil correspondente à tela.
+- Cadastro antigo pendente: ajuste apenas esse registro para um dos dois perfis no banco.
 
-| Ação | Uso |
-| --- | --- |
-| `login` | Exibir o login (ação inicial padrão) |
-| `cadastro` | Exibir o cadastro público |
-| `realizarCadastro` | Receber o cadastro público por POST |
-| `autenticar` | Receber CPF e senha por POST |
-| `home` | Exibir a página inicial do usuário autenticado |
-| `logout` | Encerrar a sessão |
-| `listarUsuarios` | Exibir o gerenciamento de usuários |
-| `formCadastrarUsuario` | Exibir o cadastro pelo gerenciamento |
-| `cadastrarUsuario` | Receber o novo usuário por POST |
-| `formEditarUsuario` | Exibir a edição; recebe também `&id=ID_DO_USUARIO` |
-| `editarUsuario` | Receber as alterações por POST |
-| `excluirUsuario` | Receber o ID e excluir por POST |
-
-Use os formulários para enviar as ações POST; abrir apenas a URL no navegador não envia os dados necessários.
-
-### Tabelas do banco
-
-| Tabela | Finalidade |
-| --- | --- |
-| `usuarios` | Dados de acesso e tipo: `pendente`, `professor` ou `aluno` |
-| `treinos` | Dados do treino e referência ao professor |
-| `exercicios` | Exercícios, séries e repetições de cada treino |
-| `aluno_treino` | Vínculo entre aluno e treino |
-| `historico_treinos` | Início, fim e situação de uma execução de treino |
-
-A tabela `usuarios` possui `id`, `nome`, `email`, `cpf`, `senha`, `telefone`, `tipo` e `data_cadastro`. CPF e e-mail são únicos. No momento, somente essa tabela é utilizada pelas telas e pelos controllers.
-
-## Problemas comuns na configuração
-
-| Problema | O que conferir |
-| --- | --- |
-| `php` não é reconhecido no terminal | Verifique se o PHP está instalado e no PATH. No Windows com XAMPP, é possível usar `C:\xampp\php\php.exe -S localhost:8000` dentro da pasta do projeto. |
-| `could not find driver` | Habilite `pdo_mysql` no PHP utilizado pelo servidor e reinicie o servidor PHP. |
-| `Access denied for user` | Confira usuário, senha e permissões do MySQL em `config/conexao.php`. |
-| `Unknown database 'nexusfit'` | Importe o arquivo SQL e confira o nome do banco na conexão. |
-| `Connection refused` ou falha ao localizar o servidor MySQL | Confira se o banco está iniciado e se host e porta estão corretos. |
-| `Table ... already exists` ao importar | O banco já possui tabelas. Não repita a instalação inicial sobre uma base existente. |
-| Erro envolvendo o tipo `pendente` | Confira se o último `ALTER TABLE` do arquivo SQL foi executado. |
-| Porta 8000 ocupada | Use `php -S localhost:8001` e altere a porta dos endereços no navegador. |
-| Página não encontrada | Execute o servidor na pasta que contém `index.php` e confira o endereço utilizado. |
-| Cadastro aguardando aprovação | Edite o usuário no gerenciamento e altere o tipo para aluno ou professor. |
-
-## Próximas etapas e combinados da dupla
-
-As próximas etapas são implementar o administrador e as permissões, o gerenciamento de treinos e exercícios pelo professor, o vínculo de treinos com alunos e a execução e o histórico dos treinos pelo aluno.
-
-Durante o desenvolvimento, manter:
-
-- PHP puro, sem frameworks, com lógica simples e fácil de explicar em aula.
-- Nomes de variáveis, funções e métodos preferencialmente em português brasileiro.
-- A estrutura MVC atual, reaproveitando os arquivos e padrões existentes.
-- PDO e prepared statements para operações com o banco.
-- POST nos formulários que cadastram, alteram ou excluem dados.
-- `password_hash()` e `password_verify()` para trabalhar com senhas.
-- HTML simples enquanto o foco for validar o funcionamento.
-
-Antes de começar a trabalhar, atualize o código com `git pull` se a cópia local não tiver alterações pendentes. Revise as mudanças antes de enviar ao GitHub, especialmente as credenciais locais de `config/conexao.php`. Ao mudar o banco ou adicionar uma funcionalidade, atualize também o SQL e este README para que os dois consigam reproduzir o ambiente.
+Ao trabalhar em dupla, atualizem o código antes de editar e revisem a conexão antes de enviar alterações ao GitHub. Não é necessário recriar o banco a cada mudança no PHP.

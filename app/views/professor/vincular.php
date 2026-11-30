@@ -1,14 +1,25 @@
 <?php require __DIR__ . '/../components/cabecalho.php'; ?>
-<h1><?= htmlspecialchars($treino['nome']); ?></h1>
-<p><?= htmlspecialchars($treino['objetivo']); ?></p>
-<p>Grupo muscular: <?= htmlspecialchars($treino['grupo_muscular'] ?? ''); ?> · Ênfase: <?= htmlspecialchars($treino['enfase'] ?? ''); ?></p>
-<p>Dificuldade: <?= htmlspecialchars($treino['dificuldade']); ?> · Criado em <?= date('d/m/Y', strtotime($treino['data_criacao'])); ?></p>
+<h1>
+<?= htmlspecialchars($treino['nome']); ?>
+</h1>
+<p>
+<?= htmlspecialchars($treino['objetivo']); ?>
+</p>
+<p>Grupo muscular: <?= htmlspecialchars($treino['grupo_muscular'] ?? ''); ?> · Ênfase: <?= htmlspecialchars($treino['enfase'] ?? ''); ?>
+</p>
+<p>Dificuldade: <?= htmlspecialchars($treino['dificuldade']); ?> · Criado em <?= date('d/m/Y', strtotime($treino['data_criacao'])); ?>
+</p>
 <a href="index.php?acao=formTreino&id=<?= (int) $id; ?>">Editar treino e exercícios</a>
 <h2>Exercícios</h2>
 <ul class="lista">
 <?php foreach ($exercicios as $exercicio): ?>
-    <li><strong><?= htmlspecialchars($exercicio['nome']); ?></strong> — <?= (int) $exercicio['series']; ?> séries de <?= (int) $exercicio['repeticoes']; ?> repetições
-        <br><?= htmlspecialchars($exercicio['observacao'] ?? ''); ?></li>
+    <li>
+<strong>
+<?= htmlspecialchars($exercicio['nome']); ?>
+</strong> — <?= (int) $exercicio['series']; ?> séries de <?= (int) $exercicio['repeticoes']; ?> repetições
+        <br>
+<?= htmlspecialchars($exercicio['observacao'] ?? ''); ?>
+</li>
 <?php endforeach; ?>
 </ul>
 <h2>Vincular aluno</h2>
@@ -22,7 +33,9 @@
         <option value="">Selecione um aluno</option>
         <?php foreach ($alunos as $aluno): ?>
             <?php if (!in_array($aluno['id'], $idsVinculados)): ?>
-            <option value="<?= (int) $aluno['id']; ?>"><?= htmlspecialchars($aluno['nome'] . ' — ' . $aluno['email']); ?></option>
+            <option value="<?= (int) $aluno['id']; ?>">
+<?= htmlspecialchars($aluno['nome'] . ' — ' . $aluno['email']); ?>
+</option>
             <?php endif; ?>
         <?php endforeach; ?>
     </select>
@@ -30,10 +43,14 @@
 </form>
 <?php endif; ?>
 <h2>Alunos vinculados</h2>
-<?php if (!$vinculados): ?><p>Nenhum aluno vinculado ainda.</p><?php endif; ?>
+<?php if (!$vinculados): ?>
+<p>Nenhum aluno vinculado ainda.</p>
+<?php endif; ?>
 <ul class="lista">
 <?php foreach ($vinculados as $aluno): ?>
-    <li><?= htmlspecialchars($aluno['nome'] . ' — ' . $aluno['email']); ?></li>
+    <li>
+<?= htmlspecialchars($aluno['nome'] . ' — ' . $aluno['email']); ?>
+</li>
 <?php endforeach; ?>
 </ul>
 <a href="index.php?acao=listarTreinos">Voltar aos meus treinos</a>

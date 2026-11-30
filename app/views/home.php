@@ -1,27 +1,33 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>NexusFit — Início</title>
-    <link rel="stylesheet" href="public/css/estilo.css">
-</head>
-<body>
-<main>
-    <h1>Bem-vindo ao NexusFit</h1>
-    <p>Usuário: <?= htmlspecialchars($_SESSION['usuario']['nome']); ?></p>
-    <p>Tipo: <?= htmlspecialchars($_SESSION['usuario']['tipo']); ?></p>
-    <?php if ($_SESSION['usuario']['tipo'] === 'professor'): ?>
-        <section class="cartao">
-            <h2>Área do professor</h2>
-            <p>1. Cadastre exercícios no catálogo.<br>2. Crie um treino com esses exercícios.<br>3. Vincule os alunos ao treino.</p>
-            <a class="botao" href="index.php?acao=exerciciosProfessor">Cadastrar exercícios</a>
-            <a class="botao" href="index.php?acao=listarTreinos">Controlar treinos</a>
-        </section>
-    <?php else: ?>
-        <p>A área de execução de treinos do aluno ainda está em desenvolvimento.</p>
-    <?php endif; ?>
-    <a href="index.php?acao=logout">Sair</a>
-</main>
-</body>
-</html>
+<?php require __DIR__ . '/components/cabecalho.php'; ?>
+<h1>Perfil do <?= $_SESSION['usuario']['tipo'] === 'professor' ? 'professor' : 'aluno'; ?>
+</h1>
+<section class="cartao">
+<strong>
+<?= escapar($_SESSION['usuario']['nome']); ?>
+</strong>
+<p>
+<?= escapar($_SESSION['usuario']['tipo']); ?>
+</p>
+</section>
+<h2>Resumo</h2>
+<div class="resumo">
+<p>Treinos<br>
+<strong>
+<?= $quantidadeTreinos; ?>
+</strong>
+</p>
+<?php if ($_SESSION['usuario']['tipo'] === 'professor'): ?>
+<p>Alunos<br>
+<strong>
+<?= $quantidadeAlunos; ?>
+</strong>
+</p>
+<?php endif; ?>
+</div>
+<?php if ($_SESSION['usuario']['tipo'] === 'professor'): ?>
+<a class="botao" href="index.php?acao=listarTreinos">Controlar treinos</a>
+<?php else: ?>
+<a class="botao" href="index.php?acao=meusTreinos">Meus treinos</a>
+<a class="botao" href="index.php?acao=historico">Histórico de treinos</a>
+<?php endif; ?>
+<?php require __DIR__ . '/components/rodape.php'; ?>

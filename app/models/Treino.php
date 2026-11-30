@@ -11,14 +11,14 @@ class Treino
 
     public function listarDoProfessor($professorId)
     {
-        $consulta = $this->pdo->prepare('SELECT * FROM treinos WHERE professor_id = ? ORDER BY id DESC');
+        $consulta = $this->pdo->prepare('SELECT * FROM treinos WHERE excluido = 0 AND professor_id = ? ORDER BY id DESC');
         $consulta->execute([$professorId]);
         return $consulta->fetchAll();
     }
 
     public function buscarDoProfessor($id, $professorId)
     {
-        $consulta = $this->pdo->prepare('SELECT * FROM treinos WHERE id = ? AND professor_id = ?');
+        $consulta = $this->pdo->prepare('SELECT * FROM treinos WHERE excluido = 0 AND id = ? AND professor_id = ?');
         $consulta->execute([$id, $professorId]);
         return $consulta->fetch();
     }
@@ -37,7 +37,7 @@ class Treino
         try {
             if ($id) {
                 $consulta = $this->pdo->prepare('UPDATE treinos SET nome = ?, objetivo = ?,
-                    grupo_muscular = ?, enfase = ?, dificuldade = ? WHERE id = ? AND professor_id = ?');
+                    grupo_muscular = ?, enfase = ?, dificuldade = ? WHERE excluido = 0 AND id = ? AND professor_id = ?');
                 $consulta->execute([$dados['nome'], $dados['objetivo'], $dados['grupo_muscular'],
                     $dados['enfase'], $dados['dificuldade'], $id, $professorId]);
                 $consulta = $this->pdo->prepare('DELETE FROM exercicios WHERE treino_id = ?');
@@ -88,5 +88,17 @@ class Treino
             AND NOT EXISTS (SELECT 1 FROM aluno_treino WHERE aluno_id = ? AND treino_id = ?)');
         $consulta->execute([$alunoId, $treinoId, $alunoId, $alunoId, $treinoId]);
         return $consulta->rowCount() > 0;
+    }
+    public function excluir($id, $professorId)
+    {
+        $consulta = $this->pdo->prepare('UPDATE treinos SET excluido = 1 WHERE id = ? AND professor_id = ?');
+        $consulta->execute([$id, $professorId]);
+    }
+    public function contarAlunos($professorId)
+    {
+        $consulta = $this->pdo->prepare('SELECT COUNT(DISTINCT aluno_id) FROM aluno_treino
+            JOIN treinos ON treinos.id = aluno_treino.treino_id WHERE professor_id = ? AND excluido = 0');
+        $consulta->execute([$professorId]);
+        return $consulta->fetchColumn();
     }
 }

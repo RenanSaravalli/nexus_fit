@@ -1,91 +1,15 @@
-<!DOCTYPE html>
-
-<html lang="pt-BR">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <title>NexusFit - Login</title>
-
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="public/css/estilo.css">
-</head>
-
-
-<body>
-
-
-<div>
-
-    <div>
-
-        <h1>NexusFit</h1>
-
-        <h2>Login</h2>
-
-
-        <?php if (isset($erro)): ?>
-
-            <p>
-                <?= htmlspecialchars($erro); ?>
-            </p>
-
-        <?php endif; ?>
-
-
-        <form
-            action="index.php?acao=autenticar"
-            method="POST"
-        >
-
-            <label>CPF:</label>
-
-            <br>
-
-            <input
-                type="text"
-                name="cpf"
-                required
-            >
-
-            <br><br>
-
-
-            <label>Senha:</label>
-
-            <br>
-
-            <input
-                type="password"
-                name="senha"
-                required
-            >
-
-            <br><br>
-
-
-            <button type="submit">
-                Entrar
-            </button>
-
-        </form>
-
-
-        <br>
-
-
-        <a href="index.php?acao=cadastro">
-
-            Cadastre-se
-
-        </a>
-
-    </div>
-
-</div>
-
-
-</body>
-
-</html>
+<?php require __DIR__ . '/../components/cabecalho.php'; ?>
+<h1>Login</h1>
+<?php if (isset($_GET['expirou'])): ?>
+<p>Sessão expirada por inatividade. Entre novamente.</p>
+<?php endif; ?>
+<form method="post" action="index.php?acao=autenticar">
+<input type="hidden" name="token" value="<?= escapar($_SESSION['token']); ?>">
+<label>CPF<input name="cpf" inputmode="numeric" maxlength="14" required autocomplete="username">
+</label>
+<label>Senha<input name="senha" type="password" required autocomplete="current-password">
+</label>
+<button>Entrar</button>
+</form>
+<a href="index.php?acao=cadastro">Cadastre-se</a>
+<?php require __DIR__ . '/../components/rodape.php'; ?>

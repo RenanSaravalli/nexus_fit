@@ -1,119 +1,29 @@
-<!DOCTYPE html>
-
-<html lang="pt-BR">
-
-<head>
-
-    <meta charset="UTF-8">
-
-    <title>NexusFit - Cadastro</title>
-
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="public/css/estilo.css">
-</head>
-
-
-<body>
-
-
-<h1>Cadastre-se</h1>
-
-
-<?php if (isset($erro)): ?>
-
-    <p>
-        <?= htmlspecialchars($erro); ?>
-    </p>
-
-<?php endif; ?>
-
-
-<form
-    action="index.php?acao=realizarCadastro"
-    method="POST"
->
-
-    <label>Nome:</label>
-
-    <br>
-
-    <input
-        type="text"
-        name="nome"
-        required
-    >
-
-    <br><br>
-
-
-    <label>E-mail:</label>
-
-    <br>
-
-    <input
-        type="email"
-        name="email"
-        required
-    >
-
-    <br><br>
-
-
-    <label>CPF:</label>
-
-    <br>
-
-    <input
-        type="text"
-        name="cpf"
-        required
-    >
-
-    <br><br>
-
-
-    <label>Telefone:</label>
-
-    <br>
-
-    <input
-        type="text"
-        name="telefone"
-    >
-
-    <br><br>
-
-
-    <label>Senha:</label>
-
-    <br>
-
-    <input
-        type="password"
-        name="senha"
-        required
-    >
-
-    <br><br>
-
-
-    <button type="submit">
-        Cadastrar
-    </button>
-
+<?php require __DIR__ . '/../components/cabecalho.php'; ?>
+<h1>Cadastro</h1>
+<form method="post" action="index.php?acao=realizarCadastro">
+<input type="hidden" name="token" value="<?= escapar($_SESSION['token']); ?>">
+<label>Nome<input name="nome" type="text" maxlength="100" required value="<?= escapar(campo('nome')); ?>">
+</label>
+<label>E-mail<input name="email" type="email" maxlength="100" required value="<?= escapar(campo('email')); ?>">
+</label>
+<label>CPF<input name="cpf" type="text" maxlength="14" required value="<?= escapar(campo('cpf')); ?>">
+</label>
+<label>Telefone (opcional)<input name="telefone" type="tel" maxlength="15" value="<?= escapar(campo('telefone')); ?>">
+</label>
+<label>Senha<input name="senha" type="password" maxlength="255" required minlength="6">
+</label>
+<label>Confirmar senha<input name="confirmacao" type="password" maxlength="255" required minlength="6">
+</label>
+<label>Perfil<select name="tipo" required>
+<option value="">Selecione</option>
+<?php foreach (['aluno' => 'Aluno', 'professor' => 'Professor'] as $valor => $rotulo): ?>
+<option value="<?= $valor; ?>" <?= campo('tipo') === $valor ? 'selected' : ''; ?>>
+<?= $rotulo; ?>
+</option>
+<?php endforeach; ?>
+</select>
+</label>
+<button>Cadastrar</button>
 </form>
-
-
-<br>
-
-
-<a href="index.php?acao=login">
-
-    Voltar para o login
-
-</a>
-
-
-</body>
-
-</html>v
+<a href="index.php?acao=login">Voltar</a>
+<?php require __DIR__ . '/../components/rodape.php'; ?>
