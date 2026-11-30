@@ -1,5 +1,4 @@
 <?php
-// Verificações simples, executadas antes de chamar os Models.
 function verificarInatividade()
 {
     if (isset($_SESSION['ultimo_acesso']) && time() - $_SESSION['ultimo_acesso'] > 900) {

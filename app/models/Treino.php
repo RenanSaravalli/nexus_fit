@@ -32,7 +32,7 @@ class Treino
 
     public function salvar($id, $professorId, $dados, $exercicios)
     {
-        // O treino e seus exercícios são salvos juntos ou nenhuma alteração é feita.
+        
         $this->pdo->beginTransaction();
         try {
             if ($id) {
@@ -51,7 +51,7 @@ class Treino
                 $id = $this->pdo->lastInsertId();
             }
 
-            // Copiamos os exercícios para permitir uma prescrição própria em cada treino.
+            
             $consulta = $this->pdo->prepare('INSERT INTO exercicios
                 (treino_id, nome, series, repeticoes, observacao) VALUES (?, ?, ?, ?, ?)');
             foreach ($exercicios as $exercicio) {
@@ -82,7 +82,7 @@ class Treino
 
     public function vincularAluno($treinoId, $alunoId)
     {
-        // Não cria um segundo vínculo quando o mesmo formulário é enviado novamente.
+        
         $consulta = $this->pdo->prepare('INSERT INTO aluno_treino (aluno_id, treino_id, data_vinculo)
             SELECT ?, ?, CURRENT_DATE FROM usuarios WHERE id = ? AND tipo = \'aluno\'
             AND NOT EXISTS (SELECT 1 FROM aluno_treino WHERE aluno_id = ? AND treino_id = ?)');

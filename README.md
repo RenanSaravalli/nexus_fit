@@ -85,3 +85,7 @@ Tabelas: `usuarios`, `treinos`, `catalogo_exercicios`, `exercicios` (itens do tr
 - Cadastro antigo pendente: ajuste apenas esse registro para um dos dois perfis no banco.
 
 Ao trabalhar em dupla, atualizem o código antes de editar e revisem a conexão antes de enviar alterações ao GitHub. Não é necessário recriar o banco a cada mudança no PHP.
+
+## Guia para apresentação
+
+Consulte [o guia do código](docs/GUIA_APRESENTACAO.md) para entender cada arquivo, os módulos de professor e aluno e as funções essenciais do sistema.

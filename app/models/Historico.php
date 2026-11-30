@@ -36,7 +36,7 @@ class Historico
     {
         $this->pdo->beginTransaction();
         try {
-            // Serializa cliques repetidos do mesmo aluno para não iniciar duas execuções.
+            
             $consulta = $this->pdo->prepare('SELECT id FROM usuarios WHERE id = ? FOR UPDATE');
             $consulta->execute([$alunoId]);
             $consulta = $this->pdo->prepare("SELECT id FROM historico_treinos WHERE aluno_id = ? AND status = 'iniciado' LIMIT 1");
@@ -46,7 +46,7 @@ class Historico
                 $consulta = $this->pdo->prepare("INSERT INTO historico_treinos (aluno_id, treino_id, data_inicio, nome_treino) VALUES (?, ?, NOW(), ?)");
                 $consulta->execute([$alunoId, $treino['id'], $treino['nome']]);
                 $id = $this->pdo->lastInsertId();
-                // A cópia mantém a execução e o histórico iguais mesmo se o treino for editado.
+                
                 $consulta = $this->pdo->prepare('INSERT INTO historico_exercicios (historico_id, nome, series, repeticoes, observacao)
                     SELECT ?, nome, series, repeticoes, observacao FROM exercicios WHERE treino_id = ?');
                 $consulta->execute([$id, $treino['id']]);

@@ -88,12 +88,12 @@ class ProfessorController
         ];
         $atuais = $id ? $this->treinoModel->listarExercicios($id) : [];
         $catalogo = $this->exercicioModel->listarDoProfessor($this->professorId);
-        // Chaves diferentes separam exercícios já salvos de novos itens do catálogo.
+        
         $opcoes = [];
         foreach ($atuais as $exercicio) {
             $opcoes['atual_' . $exercicio['id']] = $exercicio;
         }
-        // O treino guarda uma cópia do exercício. Não repetir o mesmo nome no catálogo.
+        
         $nomesDisponiveis = [];
         foreach ($atuais as $exercicio) {
             $nomesDisponiveis[] = mb_strtolower(trim($exercicio['nome']));
