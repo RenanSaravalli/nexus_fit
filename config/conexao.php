@@ -4,8 +4,8 @@ function conectarBanco()
 {
     $host = "localhost";
     $banco = "nexusfit";
-    $usuario = "renan";
-    $senha = "123456";
+    $usuario = "root";
+    $senha = "";
 
     try {
 
