@@ -47,7 +47,7 @@ Cada professor gerencia somente seus próprios treinos e seu catálogo. Excluir 
 1. Perfil → **Meus treinos**: mostra somente os treinos vinculados pelo professor.
 2. **Visualizar:** dados e exercícios do treino; botões Iniciar e Voltar.
 3. **Em andamento:** cronômetro e caixas para marcar exercícios. Cada marcação salva no banco. Atualizar a página mantém o tempo e as marcações.
-4. **Concluir:** exige todos os exercícios marcados. **Encerrar:** finaliza mesmo sem completar todos.
+4. **Concluir treino:** finaliza a execução e registra o horário de término, mesmo que nem todos os exercícios estejam marcados. As marcações são preservadas.
 5. **Histórico:** nome, data, situação e duração; permite continuar uma execução em andamento.
 
 Só pode existir uma execução ativa por aluno. Clicar em Iniciar novamente leva à execução já aberta. O cronômetro usa a data inicial salva no banco. A execução copia os exercícios, portanto edições posteriores do professor não alteram um treino que o aluno já iniciou.
@@ -72,7 +72,7 @@ Tabelas: `usuarios`, `treinos`, `catalogo_exercicios`, `exercicios` (itens do tr
 4. Vincule a conta do aluno e confira os números no perfil do professor.
 5. Saia pelo menu e entre como aluno.
 6. Visualize o treino, inicie, marque exercícios e atualize a página para mostrar a persistência.
-7. Conclua e confira o histórico. Repita para demonstrar Encerrar.
+7. Clique em Concluir treino e confira o histórico.
 8. Como professor, edite ou exclua o treino; o histórico anterior do aluno permanece.
 
 ## Problemas comuns

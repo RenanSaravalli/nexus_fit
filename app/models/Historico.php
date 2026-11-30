@@ -63,19 +63,14 @@ class Historico
             $consulta->execute([$id, $alunoId]);
             if ($consulta->fetchColumn() !== 'iniciado') throw new RuntimeException('Este treino já foi encerrado.');
             $exercicios = $this->exercicios($id);
-            $quantidade = 0;
             $consulta = $this->pdo->prepare('UPDATE historico_exercicios SET concluido = ? WHERE id = ? AND historico_id = ?');
             foreach ($exercicios as $exercicio) {
                 $feito = in_array((string) $exercicio['id'], $marcados, true);
-                $quantidade += (int) $feito;
                 $consulta->execute([(int) $feito, $exercicio['id'], $id]);
             }
-            if ($acao === 'concluir' && (!$exercicios || $quantidade !== count($exercicios))) {
-                throw new RuntimeException('Marque todos os exercícios antes de concluir ou use Encerrar.');
-            }
-            if ($acao === 'concluir' || $acao === 'encerrar') {
+            if ($acao === 'concluir') {
                 $consulta = $this->pdo->prepare('UPDATE historico_treinos SET status = ?, data_fim = NOW() WHERE id = ?');
-                $consulta->execute([$acao === 'concluir' ? 'concluido' : 'encerrado', $id]);
+                $consulta->execute(['concluido', $id]);
             }
             $this->pdo->commit();
         } catch (Exception $erro) { $this->pdo->rollBack(); throw $erro; }

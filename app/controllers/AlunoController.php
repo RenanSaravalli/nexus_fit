@@ -43,7 +43,7 @@ class AlunoController
             $acao = campo('operacao');
             try {
                 $this->historicoModel->atualizar($id, $this->alunoId, $marcados, $acao);
-                redirecionar(in_array($acao, ['concluir', 'encerrar']) ? 'historico' : 'executarTreino&id=' . $id);
+                redirecionar($acao === 'concluir' ? 'historico' : 'executarTreino&id=' . $id);
             } catch (RuntimeException $erroExecucao) { $erro = $erroExecucao->getMessage(); }
         }
         $exercicios = $this->historicoModel->exercicios($id);

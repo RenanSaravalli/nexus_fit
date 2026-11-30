@@ -15,8 +15,7 @@
 <button name="operacao" value="salvar">Salvar exercícios marcados</button>
 </noscript>
 <div class="acoes-direita">
-<button name="operacao" value="concluir">Concluir</button>
-<button name="operacao" value="encerrar">Encerrar</button>
+<button name="operacao" value="concluir">Concluir treino</button>
 </div>
 </form>
 <script src="public/js/cronometro.js">
