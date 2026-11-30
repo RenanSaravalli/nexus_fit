@@ -14,10 +14,11 @@
 <noscript>
 <button name="operacao" value="salvar">Salvar exercícios marcados</button>
 </noscript>
+<div class="acoes-direita">
 <button name="operacao" value="concluir">Concluir</button>
 <button name="operacao" value="encerrar">Encerrar</button>
+</div>
 </form>
-<a href="index.php?acao=historico">Histórico de treinos</a>
 <script src="public/js/cronometro.js">
 </script>
 <?php require __DIR__ . '/../components/rodape.php'; ?>

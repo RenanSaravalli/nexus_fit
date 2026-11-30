@@ -19,9 +19,11 @@
 </li>
 <?php endforeach; ?>
 </ul>
-<form method="post">
+<form method="post" class="formulario-acoes">
 <input type="hidden" name="token" value="<?= escapar($_SESSION['token']); ?>">
+<div class="acoes-direita">
 <button <?= !$exercicios ? 'disabled' : ''; ?>>Iniciar treino</button>
-<a href="index.php?acao=meusTreinos">Voltar</a>
+<a class="botao botao-cinza" href="index.php?acao=meusTreinos">Voltar</a>
+</div>
 </form>
 <?php require __DIR__ . '/../components/rodape.php'; ?>

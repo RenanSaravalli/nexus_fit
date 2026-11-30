@@ -21,7 +21,9 @@
 </option>
         <?php endforeach; ?>
     </select>
-    <button type="submit">Salvar e adicionar exercícios</button>
-<a href="index.php?acao=listarTreinos">Cancelar</a>
+    <div class="acoes-direita">
+<button type="submit">Salvar e adicionar exercícios</button>
+<a class="botao botao-cinza" href="index.php?acao=listarTreinos">Cancelar</a>
+</div>
 </form>
 <?php require __DIR__ . '/../components/rodape.php'; ?>

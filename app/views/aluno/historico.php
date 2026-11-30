@@ -18,5 +18,4 @@
 <?php endif; ?>
 </section>
 <?php endforeach; ?>
-<a href="index.php?acao=home">Voltar ao perfil</a>
 <?php require __DIR__ . '/../components/rodape.php'; ?>

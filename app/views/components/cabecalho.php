@@ -34,7 +34,7 @@
 </nav>
 <?php endif; ?>
 <main>
-<?php if (isset($_SESSION['usuario']) && $paginaAtual !== 'home'):
+<?php if (isset($_SESSION['usuario']) && !in_array($paginaAtual, ['home', 'meusTreinos', 'historico', 'listarTreinos'])):
     $voltar = 'home';
     if ($professor && $paginaAtual !== 'listarTreinos') $voltar = 'listarTreinos';
     if ($paginaAtual === 'visualizarTreino') $voltar = 'meusTreinos';

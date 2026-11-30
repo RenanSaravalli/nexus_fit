@@ -24,10 +24,4 @@
 </p>
 <?php endif; ?>
 </div>
-<?php if ($_SESSION['usuario']['tipo'] === 'professor'): ?>
-<a class="botao" href="index.php?acao=listarTreinos">Controlar treinos</a>
-<?php else: ?>
-<a class="botao" href="index.php?acao=meusTreinos">Meus treinos</a>
-<a class="botao" href="index.php?acao=historico">Histórico de treinos</a>
-<?php endif; ?>
 <?php require __DIR__ . '/components/rodape.php'; ?>
